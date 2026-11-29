@@ -53,3 +53,9 @@ repos:
         language: system
         files: (modify_Brewfile\.tmpl|chezmoitemplates/Brewfile|test-brew-overlay\.sh)$
         pass_filenames: false
+      - id: settings-sync-test
+        name: settings-sync hook behavior tests
+        entry: scripts/test-settings-sync.sh
+        language: system
+        files: (executable_settings-sync\.sh|settings-merge-patch\.jq|claude-settings-base\.json|test-settings-sync\.sh)$
+        pass_filenames: false

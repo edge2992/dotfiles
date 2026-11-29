@@ -13,24 +13,16 @@ BASE_TEMPLATE=".chezmoitemplates/claude-settings-base.json"
 # Parse stdin: the PostToolUse JSON payload
 PAYLOAD=$(cat)
 
-# Extract tool name
-TOOL_NAME=$(printf '%s' "$PAYLOAD" | jq -r '.tool_name // empty')
+# Extract tool name (a payload jq can't parse is not ours to handle)
+TOOL_NAME=$(printf '%s' "$PAYLOAD" | jq -r '.tool_name // empty' 2>/dev/null) || exit 0
 
-# Determine the file path based on the tool
 case "$TOOL_NAME" in
-  Write)
-    FILE_PATH=$(printf '%s' "$PAYLOAD" | jq -r '.tool_input.file_path // empty')
-    ;;
-  Edit)
-    FILE_PATH=$(printf '%s' "$PAYLOAD" | jq -r '.tool_input.path // empty')
-    ;;
-  *)
-    exit 0
-    ;;
+  Write | Edit) ;;
+  *) exit 0 ;;
 esac
 
-# Normalize path: expand ~ if present
-FILE_PATH=$(printf '%s' "$FILE_PATH" | sed "s|^~|$HOME|")
+# Both tools carry the target as an absolute tool_input.file_path
+FILE_PATH=$(printf '%s' "$PAYLOAD" | jq -r '.tool_input.file_path // empty')
 
 # Only act on settings.json
 if [ "$FILE_PATH" != "$SETTINGS" ]; then
@@ -49,11 +41,13 @@ RENDERED=$(chezmoi cat "$SETTINGS" 2>/dev/null) || {
   exit 0
 }
 
-DIFF=$(diff \
-  <(printf '%s' "$RENDERED" | jq -S .) \
-  <(jq -S . "$SETTINGS") 2>/dev/null) || true
+if ! RENDERED_NORM=$(printf '%s' "$RENDERED" | jq -S . 2>/dev/null) ||
+  ! LIVE_NORM=$(jq -S . "$SETTINGS" 2>/dev/null); then
+  printf 'settings-sync: settings.json is not valid JSON, skipping\n'
+  exit 0
+fi
 
-if [ -z "$DIFF" ]; then
+if [ "$RENDERED_NORM" = "$LIVE_NORM" ]; then
   printf 'settings-sync: no semantic change, skipping\n'
   exit 0
 fi
