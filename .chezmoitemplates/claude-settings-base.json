@@ -147,16 +147,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Write(~/.claude/settings.json)",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/settings-sync.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Edit(~/.claude/settings.json)",
+        "matcher": "Write|Edit",
         "hooks": [
           {
             "type": "command",
