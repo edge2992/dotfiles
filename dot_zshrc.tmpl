@@ -13,6 +13,14 @@ setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_REDUCE_BLANKS
 setopt EXTENDED_HISTORY
 
+# A remote TUI (tmux mouse mode, nvim, claude) that dies with its ssh link never
+# switches mouse reporting back off, so the terminal keeps sending SGR mouse
+# sequences and the prompt receives them as "35;160;29M..." text.
+# A shell prompt never wants mouse reporting: turn it off before each prompt.
+autoload -Uz add-zsh-hook
+_reset_mouse_reporting() { print -n '\e[?1000l\e[?1002l\e[?1003l\e[?1006l' }
+add-zsh-hook precmd _reset_mouse_reporting
+
 # setup completions
 autoload -Uz compinit
 compinit -C
