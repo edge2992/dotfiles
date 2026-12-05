@@ -21,6 +21,18 @@ autoload -Uz add-zsh-hook
 _reset_mouse_reporting() { print -n '\e[?1000l\e[?1002l\e[?1003l\e[?1006l' }
 add-zsh-hook precmd _reset_mouse_reporting
 
+# That reset only stops new reports. While the dead link stalls ssh, reports
+# pile up unread and reach the next prompt after the reset, so drop each one
+# from its "\e[<" up to its final M/m. A report cut short hands back the byte
+# that interrupted it, which may be the start of the next one.
+_discard_mouse_report() {
+  local k
+  while read -rsk1 k && [[ $k == [0-9\;] ]]; do :; done
+  [[ $k == [Mm] ]] || zle -U -- "$k"
+}
+zle -N _discard_mouse_report
+bindkey '\e[<' _discard_mouse_report
+
 # setup completions
 autoload -Uz compinit
 compinit -C
