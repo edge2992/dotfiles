@@ -1,0 +1,42 @@
+# Dependabot: keeps third-party code this repo pulls in up to date.
+# Security updates (alerts) are enabled in the repo settings; this file
+# drives the scheduled version updates.
+version: 2
+updates:
+  # GitHub Actions used by .github/workflows/* (pinned by commit SHA;
+  # Dependabot bumps the SHA and the trailing version comment together).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Tokyo
+    # Supply-chain guard: let a new release age before we adopt it.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope
+    labels: [dependencies, github-actions]
+
+  # pre-commit hooks in .pre-commit-config.yaml (local hooks are skipped).
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    groups:
+      pre-commit:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      include: scope
+    labels: [dependencies, pre-commit]
