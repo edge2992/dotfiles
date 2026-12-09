@@ -13,8 +13,11 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 ## Install
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply https://github.com/edge2992/dotfiles.git
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply https://github.com/edge2992/dotfiles.git
 ```
+
+`-b "$HOME/.local/bin"` で chezmoi 本体を `~/.local/bin` に置きます。省略するとカレントディレクトリの
+`./bin` に入り、`.zshenv` の PATH に含まれないため `chezmoi` コマンドが見つからなくなります。
 
 初期化時に以下の入力を求められます:
 
