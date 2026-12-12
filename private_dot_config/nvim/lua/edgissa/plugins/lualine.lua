@@ -6,7 +6,7 @@ return {
   config = function()
     local lualine = require("lualine")
     local lazy_status = require("lazy.status")
-    local fcitx5 = require("edgissa.core.fcitx5")
+    local ime = require("edgissa.core.ime")
 
     lualine.setup({
       options = {
@@ -23,7 +23,7 @@ return {
         },
         lualine_y = {
           {
-            fcitx5.lualine_component,
+            ime.lualine_component,
             color = { fg = "#f38ba8" },
           },
         },

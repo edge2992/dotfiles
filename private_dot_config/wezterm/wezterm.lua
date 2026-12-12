@@ -63,9 +63,8 @@ if is_macos then
   config.native_macos_fullscreen_mode = true -- safe area を考慮した native fullscreen を使用
 end
 
--- IME（Linux: fcitx）。既存設定を保持
+-- IME（Linux: IBus）。既存設定を保持
 config.use_ime = true
-config.xim_im_name = "fcitx"
 config.ime_preedit_rendering = "Builtin"
 
 -- Keybinds
@@ -75,7 +74,7 @@ config.ime_preedit_rendering = "Builtin"
 -- フォーカス切替」のみ。ウィンドウ間切替は tmux の管轄外（tmux は1ウィンドウ内の
 -- pane/window しか扱えない）なので、この方針と矛盾しない。
 config.keys = {
-  -- Ctrl+Space を端末（fcitx 等）へ通すため既定割当を無効化（既存維持）
+  -- Ctrl+Space を端末（IME 等）へ通すため既定割当を無効化（既存維持）
   { key = " ", mods = "CTRL", action = act.DisableDefaultAssignment },
 }
 
