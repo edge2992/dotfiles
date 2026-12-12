@@ -1,6 +1,0 @@
-{
-  "uuid": "disable-unredirect@edge2992",
-  "name": "Disable Unredirect",
-  "description": "Keep fullscreen windows composited instead of scanning them out directly. Works around mutter 46 + NVIDIA freezing or killing Wayland clients after they switch to LINEAR buffers for scanout.",
-  "shell-version": ["46"]
-}
