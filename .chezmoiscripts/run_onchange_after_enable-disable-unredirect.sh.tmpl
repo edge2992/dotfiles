@@ -1,0 +1,27 @@
+{{ if and (eq .chezmoi.os "linux") (lookPath "gnome-shell") (env "DBUS_SESSION_BUS_ADDRESS") -}}
+#!/usr/bin/env bash
+set -euo pipefail
+{{ includeTemplate "install-prelude.sh" }}
+
+# Turns on the disable-unredirect GNOME Shell extension (see its extension.js for
+# why). Editing enabled-extensions directly works before GNOME Shell has scanned
+# the newly installed extension; the shell loads it at the next login.
+#
+# Rendered empty without GNOME Shell or a session bus, so chezmoi neither runs
+# nor records it until both exist (a runtime `exit 0` would never retry).
+UUID="disable-unredirect@edge2992"
+enabled="$(gsettings get org.gnome.shell enabled-extensions)"
+
+if [[ "${enabled}" == *"'${UUID}'"* ]]; then
+  log "GNOME extension ${UUID} already enabled"
+  exit 0
+fi
+
+if [[ "${enabled}" == "@as []" ]]; then
+  enabled="['${UUID}']"
+else
+  enabled="${enabled%]}, '${UUID}']"
+fi
+gsettings set org.gnome.shell enabled-extensions "${enabled}"
+log "Enabled GNOME extension ${UUID}; it loads at the next login"
+{{ end -}}
