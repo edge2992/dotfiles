@@ -61,6 +61,13 @@ if is_macos then
   -- macOS 専用。Linux では無視されるため OS でガードしておく
   config.macos_window_background_blur = 20
   config.native_macos_fullscreen_mode = true -- safe area を考慮した native fullscreen を使用
+else
+  -- NVIDIA + GNOME Wayland では既定の OpenGL(EGL) だと、ウィンドウの描画が止まる
+  -- （入力は届くのに画面が更新されない）ことがあり、EGL CreateWindowSurface: BAD_ALLOC も出る。
+  -- Vulkan で描く WebGpu に切り替える。既定の LowPower だと画面がつながっていない
+  -- AMD の内蔵 GPU が選ばれうるため、画面のつながった NVIDIA 側を選ばせる。
+  config.front_end = "WebGpu"
+  config.webgpu_power_preference = "HighPerformance"
 end
 
 -- IME（Linux: IBus）。既存設定を保持
