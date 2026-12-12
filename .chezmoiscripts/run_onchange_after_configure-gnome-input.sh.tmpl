@@ -1,7 +1,3 @@
-{{/* Render empty (so chezmoi neither runs nor records it) until ibus-mozc is
-     installed and a session bus exists: without the engine GNOME would list a
-     dead source, and without D-Bus gsettings writes to a memory backend. Once
-     both hold, the rendered script appears and runs on the next apply. */ -}}
 {{ if and (eq .chezmoi.os "linux") (stat "/usr/share/ibus/component/mozc.xml") (env "DBUS_SESSION_BUS_ADDRESS") -}}
 #!/usr/bin/env bash
 set -euo pipefail
@@ -9,6 +5,11 @@ set -euo pipefail
 
 # IBus + mozc is the input method; Ctrl+Space toggles Japanese/English. The list
 # is declared whole: us first so a fresh login starts in English, then mozc-jp.
+#
+# The template renders this script empty until ibus-mozc is installed and a
+# session bus exists, so chezmoi neither runs nor records it before then: without
+# the engine GNOME would list a dead source, and without D-Bus gsettings writes
+# to a memory backend. A runtime `exit 0` would mark it done and never retry.
 SCHEMA="org.gnome.desktop.input-sources"
 
 if ! gsettings list-keys "${SCHEMA}" >/dev/null 2>&1; then
