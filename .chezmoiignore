@@ -45,8 +45,3 @@ docs/
 {{ if ne .chezmoi.os "darwin" }}
 .config/homebrew/Brewfile
 {{ end }}
-
-# GNOME Shell extensions are Linux-only.
-{{ if ne .chezmoi.os "linux" }}
-.local/share/gnome-shell/
-{{ end }}

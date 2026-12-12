@@ -11,3 +11,6 @@
 # The fcitx5 config was dropped when input moved to IBus (#209); its source dir
 # is gone, so applied machines keep ~/.config/fcitx5 unless it is listed here.
 .config/fcitx5
+# The disable-unredirect GNOME Shell extension was dropped (it no longer loads
+# on GNOME Shell 50); applied machines keep it unless it is listed here.
+.local/share/gnome-shell/extensions/disable-unredirect@edge2992
