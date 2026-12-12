@@ -1,27 +1,18 @@
-{{ if eq .chezmoi.os "linux" -}}
+{{/* Render empty (so chezmoi neither runs nor records it) until ibus-mozc is
+     installed and a session bus exists: without the engine GNOME would list a
+     dead source, and without D-Bus gsettings writes to a memory backend. Once
+     both hold, the rendered script appears and runs on the next apply. */ -}}
+{{ if and (eq .chezmoi.os "linux") (stat "/usr/share/ibus/component/mozc.xml") (env "DBUS_SESSION_BUS_ADDRESS") -}}
 #!/usr/bin/env bash
 set -euo pipefail
 {{ includeTemplate "install-prelude.sh" }}
 
-# IBus + mozc is the input method; Ctrl+Space toggles Japanese/English. Put the
-# us layout first so a fresh login starts in English, then mozc-jp. Re-runs only
-# when this script changes; setting the same values again is a no-op.
+# IBus + mozc is the input method; Ctrl+Space toggles Japanese/English. The list
+# is declared whole: us first so a fresh login starts in English, then mozc-jp.
 SCHEMA="org.gnome.desktop.input-sources"
 
-if ! command -v gsettings >/dev/null 2>&1; then
-  log "gsettings not found. Skipping GNOME input configuration."
-  exit 0
-fi
-
 if ! gsettings list-keys "${SCHEMA}" >/dev/null 2>&1; then
-  log "Schema ${SCHEMA} not installed. Skipping GNOME input configuration."
-  exit 0
-fi
-
-# Without a session bus gsettings silently falls back to a memory backend and
-# the writes are lost.
-if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
-  log "No D-Bus session bus. Skipping GNOME input configuration."
+  log "GNOME schema ${SCHEMA} unavailable. Skipping GNOME input configuration."
   exit 0
 fi
 
