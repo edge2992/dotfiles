@@ -5,3 +5,6 @@
 # forever on already-applied machines.
 .local/bin/claude-inbox
 .claude/hooks/claude-inbox-hook.sh
+# nvim's IME auto-switch moved from fcitx5.lua to ime.lua (IBus). The old module
+# is no longer required by anything but would otherwise stay in ~/.config/nvim.
+.config/nvim/lua/edgissa/core/fcitx5.lua
