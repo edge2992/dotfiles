@@ -50,7 +50,6 @@ notify_local() {
       fi
       ;;
     Linux)
-      notify-send -u critical "$title" "$message" 2>/dev/null || true
       paplay /usr/share/sounds/freedesktop/stereo/bell.oga 2>/dev/null || printf '\a'
       ;;
     *)
