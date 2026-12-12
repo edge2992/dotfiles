@@ -1,0 +1,32 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+{{ includeTemplate "install-prelude.sh" }}
+
+# IBus + mozc is the input method; Ctrl+Space toggles Japanese/English. Put the
+# us layout first so a fresh login starts in English, then mozc-jp. Re-runs only
+# when this script changes; setting the same values again is a no-op.
+SCHEMA="org.gnome.desktop.input-sources"
+
+if ! command -v gsettings >/dev/null 2>&1; then
+  log "gsettings not found. Skipping GNOME input configuration."
+  exit 0
+fi
+
+if ! gsettings list-keys "${SCHEMA}" >/dev/null 2>&1; then
+  log "Schema ${SCHEMA} not installed. Skipping GNOME input configuration."
+  exit 0
+fi
+
+# Without a session bus gsettings silently falls back to a memory backend and
+# the writes are lost.
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+  log "No D-Bus session bus. Skipping GNOME input configuration."
+  exit 0
+fi
+
+log "Configuring GNOME input sources and Ctrl+Space toggle"
+gsettings set "${SCHEMA}" sources "[('xkb', 'us'), ('ibus', 'mozc-jp')]"
+gsettings set org.gnome.desktop.wm.keybindings switch-input-source "['<Control>space']"
+gsettings set org.gnome.desktop.wm.keybindings switch-input-source-backward "['<Shift><Control>space']"
+{{ end -}}

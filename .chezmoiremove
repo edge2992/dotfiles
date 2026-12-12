@@ -8,3 +8,6 @@
 # nvim's IME auto-switch moved from fcitx5.lua to ime.lua (IBus). The old module
 # is no longer required by anything but would otherwise stay in ~/.config/nvim.
 .config/nvim/lua/edgissa/core/fcitx5.lua
+# The fcitx5 config was dropped when input moved to IBus (#209); its source dir
+# is gone, so applied machines keep ~/.config/fcitx5 unless it is listed here.
+.config/fcitx5
