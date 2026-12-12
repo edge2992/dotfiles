@@ -17,9 +17,6 @@ filter_mode = "global"
 # Up矢印で開いたときだけ「現在のディレクトリ」に絞る = 文脈履歴の入口
 filter_mode_shell_up_key_binding = "directory"
 
-[sync]
-records = true          # sync v2
-
 [stats]
 # `atuin stats` がサブコマンド単位で集計できるようにする(よく使うコマンド発見用)
 common_prefix = ["sudo"]
