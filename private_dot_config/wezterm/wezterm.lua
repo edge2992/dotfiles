@@ -13,15 +13,25 @@ local function is_work_mode()
 end
 
 -- Font
-config.font = wezterm.font("UDEV Gothic NF")
-config.font_size = 12.0
+-- UDEV Gothic NF を主フォントにすると ※①★⎿ などの曖昧幅記号（アプリは 1 セル扱い）が
+-- 全角グリフのまま描かれ隣の文字に重なる。WezTerm はセルからはみ出すグリフを
+-- フォールバックフォントでしか縮小しないため、英数字は UDEV Gothic の元である
+-- JetBrains Mono（ビルトイン）で描き、UDEV Gothic NF はフォールバックに回す。
+-- UDEV Gothic は JetBrains Mono の幅を 5/6 に縮めた合成なので、主フォントを 10pt・
+-- UDEV を 1.2 倍にすると従来の 12pt と同じ字幅・日本語サイズになる。
+config.font = wezterm.font_with_fallback({
+  "JetBrains Mono",
+  { family = "UDEV Gothic NF", scale = 1.2 },
+})
+config.font_size = 10.0
 
 -- ディスプレイ解像度ごとのフォントサイズ上書き
--- 2K(WQHD) 外部モニターの全画面では 12pt が小さすぎるため少し拡大する。
+-- 2K(WQHD) 外部モニターの全画面では標準サイズが小さすぎるため少し拡大する
+-- （従来の UDEV Gothic 14pt 相当 = 14 / 1.2）。
 -- キーは wezterm.gui.screens().active が返す物理ピクセルの "幅x高さ"。
 -- 表にない解像度（内蔵 Retina 等）は config.font_size のまま。
 local FONT_SIZE_BY_RESOLUTION = {
-  ["2560x1440"] = 14.0, -- 2K / WQHD 外部モニター
+  ["2560x1440"] = 11.5, -- 2K / WQHD 外部モニター
 }
 
 local function font_size_for_active_screen()
