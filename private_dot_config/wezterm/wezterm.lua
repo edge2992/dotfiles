@@ -32,7 +32,7 @@ config.line_height = 1.055
 
 -- ディスプレイ解像度ごとのフォントサイズ上書き
 -- 2K(WQHD) 外部モニターの全画面では標準サイズが小さすぎるため少し拡大する
--- （従来の UDEV Gothic 14pt 相当 = 14 / 1.2）。
+-- （11.5 は従来の UDEV Gothic 14pt と同じセル寸法になる値。14 / 1.2 ≈ 11.7 でも同寸）。
 -- キーは wezterm.gui.screens().active が返す物理ピクセルの "幅x高さ"。
 -- 表にない解像度（内蔵 Retina 等）は config.font_size のまま。
 local FONT_SIZE_BY_RESOLUTION = {
