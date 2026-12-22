@@ -19,11 +19,16 @@ end
 -- JetBrains Mono（ビルトイン）で描き、UDEV Gothic NF はフォールバックに回す。
 -- UDEV Gothic は JetBrains Mono の幅を 5/6 に縮めた合成なので、主フォントを 10pt・
 -- UDEV を 1.2 倍にすると従来の 12pt と同じ字幅・日本語サイズになる。
+-- Nerd Font アイコンは UDEV 経由だと縮んで小さくなるため、ビルトインの
+-- Symbols Nerd Font Mono を先に引かせる。
 config.font = wezterm.font_with_fallback({
   "JetBrains Mono",
+  "Symbols Nerd Font Mono",
   { family = "UDEV Gothic NF", scale = 1.2 },
 })
 config.font_size = 10.0
+-- 行の高さも従来に揃える（UDEV 12pt の 13.93pt ÷ JetBrains Mono 10pt の 13.2pt）
+config.line_height = 1.055
 
 -- ディスプレイ解像度ごとのフォントサイズ上書き
 -- 2K(WQHD) 外部モニターの全画面では標準サイズが小さすぎるため少し拡大する
